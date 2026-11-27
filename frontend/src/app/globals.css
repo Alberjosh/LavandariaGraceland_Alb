@@ -1,0 +1,162 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-brand-primary: #0891b2;
+  --color-brand-primary-foreground: #ffffff;
+  --color-app-background: #f3f7fa;
+  --color-app-card: #ffffff;
+  --color-app-border: #e2eaf0;
+  --color-app-sidebar: #102a3a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-geist-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * .6);
+  --radius-md: calc(var(--radius) * .8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+:root {
+  --background: #f3f7fa;
+  --foreground: #172b3a;
+  --card: #ffffff;
+  --card-foreground: #172b3a;
+  --popover: #ffffff;
+  --popover-foreground: #172b3a;
+  --primary: #087f9e;
+  --primary-foreground: #ffffff;
+  --secondary: #e8f3f7;
+  --secondary-foreground: #164356;
+  --muted: #edf2f5;
+  --muted-foreground: #647786;
+  --accent: #e5f4f7;
+  --accent-foreground: #075c73;
+  --destructive: #dc4444;
+  --border: #dce6ec;
+  --input: #dce6ec;
+  --ring: #0891b2;
+  --chart-1: #0891b2;
+  --chart-2: #2563eb;
+  --chart-3: #0f766e;
+  --chart-4: #e6a23c;
+  --chart-5: #8b5cf6;
+  --radius: .8rem;
+  --sidebar: #102a3a;
+  --sidebar-foreground: #eaf3f7;
+  --sidebar-primary: #0891b2;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1c4053;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #254557;
+  --sidebar-ring: #38bcd3;
+}
+
+.dark {
+  --background: #0d1c27;
+  --foreground: #eaf2f6;
+  --card: #142936;
+  --card-foreground: #eaf2f6;
+  --popover: #142936;
+  --popover-foreground: #eaf2f6;
+  --primary: #22a8c5;
+  --primary-foreground: #06232d;
+  --secondary: #203b4b;
+  --secondary-foreground: #eaf2f6;
+  --muted: #203541;
+  --muted-foreground: #a5b6c1;
+  --accent: #203b4b;
+  --accent-foreground: #eaf2f6;
+  --border: #294452;
+  --input: #294452;
+  --ring: #22a8c5;
+  --sidebar: #091923;
+  --sidebar-foreground: #eaf2f6;
+  --sidebar-primary: #22a8c5;
+  --sidebar-primary-foreground: #06232d;
+  --sidebar-accent: #183342;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #203b4b;
+  --sidebar-ring: #22a8c5;
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  body { @apply bg-background text-foreground; }
+  button { cursor: pointer; }
+  input, textarea, select { @apply outline-none transition-colors; }
+  input:focus, textarea:focus, select:focus { @apply ring-2 ring-brand-primary/20 border-brand-primary; }
+}
+
+
+/* Comprovativo: só aparece na impressão ou ao guardar como PDF. */
+.receipt-print-area { display: none; }
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body * { visibility: hidden !important; }
+  .receipt-print-area, .receipt-print-area * { visibility: visible !important; }
+  .receipt-print-area {
+    display: block !important; position: absolute !important; inset: 0 auto auto 0 !important;
+    width: 100% !important; padding: 0 !important; margin: 0 !important;
+    color: #172b3a !important; background: #fff !important; font-family: Arial, sans-serif !important;
+  }
+  .receipt-header { display: flex; align-items: center; gap: 14px; padding-bottom: 18px; border-bottom: 2px solid #087f9e; }
+  .receipt-brand-mark { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: #087f9e; color: #fff; font-size: 25px; font-weight: 800; }
+  .receipt-header h1 { margin: 0; font-size: 19px; letter-spacing: 1px; font-weight: 800; }
+  .receipt-header p { margin: 4px 0 0; color: #647786; font-size: 11px; }
+  .receipt-status { margin-left: auto; border: 1px solid #087f9e; color: #087f9e; border-radius: 20px; padding: 6px 11px; font-size: 10px; font-weight: 800; }
+  .receipt-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; padding: 20px 0; }
+  .receipt-meta div, .receipt-customer { display: flex; flex-direction: column; gap: 4px; }
+  .receipt-meta span, .receipt-customer span { color: #647786; font-size: 10px; text-transform: uppercase; letter-spacing: .5px; }
+  .receipt-meta strong, .receipt-customer strong { font-size: 12px; }
+  .receipt-customer { padding: 12px; background: #f3f7fa; border-radius: 7px; margin-bottom: 20px; }
+  .receipt-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+  .receipt-table th { text-align: left; background: #e8f3f7; padding: 10px 8px; }
+  .receipt-table td { padding: 10px 8px; border-bottom: 1px solid #e2eaf0; }
+  .receipt-table th:not(:first-child), .receipt-table td:not(:first-child) { text-align: right; }
+  .receipt-total { display: flex; justify-content: space-between; align-items: center; border-top: 2px solid #087f9e; margin-top: 16px; padding-top: 13px; font-size: 14px; font-weight: 700; }
+  .receipt-total strong { font-size: 19px; color: #087f9e; }
+  .receipt-observation, .receipt-payment { margin-top: 16px; padding: 11px; background: #f7f9fa; border-radius: 6px; font-size: 11px; }
+  .receipt-payment p { margin: 5px 0 0; }
+  .receipt-footer { margin-top: 45px; padding-top: 14px; border-top: 1px solid #dce6ec; text-align: center; }
+  .receipt-footer p { margin: 0 0 5px; font-size: 13px; font-weight: 700; }
+  .receipt-footer span { color: #647786; font-size: 9px; }
+}

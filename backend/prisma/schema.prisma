@@ -1,0 +1,100 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+  //output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role{
+  STAFF
+  CLIENT
+  ADMIN
+}
+
+model User{
+  id String @id @default(uuid())
+  name String
+  email String @unique
+  password String
+  role Role @default(CLIENT)
+  createAt DateTime @default(now())
+  updateAt DateTime @updatedAt
+  orders OrderService[]
+ 
+  @@map("users")
+}
+
+
+
+model Service{
+  id String @id @default(uuid())
+  name String 
+  description String
+  price Int
+  banner String
+  disable Boolean @default(false)
+
+  itemOrderServices ItemOrderService[]
+
+  createAt DateTime @default(now())
+  updateAt DateTime @updatedAt
+
+  @@map("Service")
+}
+
+model OrderService{
+  id String @id @default(uuid())
+  status Boolean @default(false)
+  draft Boolean @default(true)
+  createAt DateTime? @default(now())
+  updateAt DateTime? @updatedAt
+  observation String?
+  dataEntrega DateTime?
+  name String
+  customer_id String?
+  customer User? @relation(fields: [customer_id], references: [id], onDelete: SetNull)
+  itemOrderServices ItemOrderService[]
+  payments Payment[]
+
+  @@index([customer_id])
+  @@map("OrderServices")
+}
+
+model Payment{
+  id String @id @default(uuid())
+  methodPay String // cash | multicaixa | transferencia
+  status String // pending | paid | canceled
+  disabled Boolean @default(false)
+  amount Int
+  orderservice_id String
+  orderservice OrderService @relation(fields: [orderservice_id], references: [id], onDelete: Cascade)
+  createAt DateTime @default(now())
+  updateAt DateTime @updatedAt
+
+  @@map("Payments")
+}
+
+model ItemOrderService{
+  id String @id @default(uuid())
+  amount Int
+
+  orderservice_id String
+  orderservice OrderService @relation(fields: [orderservice_id], references: [id], onDelete: Cascade)
+
+  service_id String
+  service Service @relation(fields: [service_id], references: [id], onDelete: Cascade)
+  
+  createAt DateTime @default(now())
+  updateAt DateTime @updatedAt
+
+  @@map("ItemOrderServices")
+}
+
+
